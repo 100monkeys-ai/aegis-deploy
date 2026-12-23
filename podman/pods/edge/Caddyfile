@@ -39,6 +39,11 @@
 }
 
 {$DOMAIN_JAEGER:jaeger.localhost} {
+    # No authentication of its own: behind the operator UI credentials
+    # (aegis-architecture ITEM-325).
+    basic_auth {
+        {$TEMPORAL_UI_USER} {$TEMPORAL_UI_PASSWORD_HASH}
+    }
     reverse_proxy aegis-observability:16686
 }
 
@@ -55,5 +60,10 @@
 }
 
 {$DOMAIN_PROMETHEUS:prometheus.localhost} {
+    # No authentication of its own: behind the operator UI credentials
+    # (aegis-architecture ITEM-325).
+    basic_auth {
+        {$TEMPORAL_UI_USER} {$TEMPORAL_UI_PASSWORD_HASH}
+    }
     reverse_proxy aegis-observability:9090
 }

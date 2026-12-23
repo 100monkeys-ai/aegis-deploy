@@ -29,8 +29,10 @@ spec:
       ports:
         - containerPort: 8089
           hostPort: 8089
+          hostIP: 127.0.0.1
         - containerPort: 50055
           hostPort: 50055
+          hostIP: 127.0.0.1
       volumeMounts:
         - name: seal-gateway-config
           mountPath: /etc/aegis/seal-gateway-config.yaml

@@ -283,6 +283,21 @@ else
     BAO_URL="https://github.com/openbao/openbao/releases/download/v${BAO_VERSION}/bao_${BAO_VERSION}_linux_${BAO_ARCH}.deb"
     TMP_DEB="$(mktemp)"
     curl -fsSL "$BAO_URL" -o "$TMP_DEB"
+    # aegis-architecture ITEM-325: installed only when its digest is the
+    # release's. The default version's digests are pinned here; another
+    # version is checked against its release's checksums-linux.txt.
+    case "${BAO_VERSION}_${BAO_ARCH}" in
+        2.1.0_amd64) BAO_SHA256=3fadde676babff4fd34f3505a02f2b9c1f6b4956f8aea0e937a59e28fbefb1ab ;;
+        2.1.0_arm64) BAO_SHA256=493eda84fcbc073a2d542d59cf1cfe9f4260ec68e1f411f5fc192bf807330667 ;;
+        *)
+            BAO_SHA256="$(curl -fsSL "https://github.com/openbao/openbao/releases/download/v${BAO_VERSION}/checksums-linux.txt" \
+                | awk -v f="bao_${BAO_VERSION}_linux_${BAO_ARCH}.deb" '$2 == f { print $1 }')"
+            ;;
+    esac
+    if [[ -z "${BAO_SHA256}" ]] || ! echo "${BAO_SHA256}  ${TMP_DEB}" | sha256sum -c --status; then
+        rm -f "$TMP_DEB"
+        die "The OpenBao package ${BAO_URL} does not match its published SHA-256; it was not installed."
+    fi
     sudo dpkg -i "$TMP_DEB"
     rm -f "$TMP_DEB"
     success "bao CLI installed: $(bao version)"
@@ -306,6 +321,11 @@ if [[ ! -f "$ENV_FILE" ]]; then
     if [[ -f "${ROOT_DIR}/.env.example" ]]; then
         cp "${ROOT_DIR}/.env.example" "$ENV_FILE"
         success "Created .env from .env.example"
+        # aegis-architecture ITEM-325: never the example passwords.
+        # shellcheck source=lib/env-secrets.sh
+        source "${ROOT_DIR}/scripts/lib/env-secrets.sh"
+        generate_env_passwords "$ENV_FILE"
+        success "Generated random POSTGRES_PASSWORD and GRAFANA_ADMIN_PASSWORD in .env"
     else
         die ".env.example not found at ${ROOT_DIR}/.env.example"
     fi
