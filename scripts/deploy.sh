@@ -17,6 +17,11 @@ if [[ -f "$ROOT_DIR/.env" ]]; then
     set +a
 fi
 
+# aegis-architecture ITEM-325: no deployment with the example passwords.
+# shellcheck source=lib/env-secrets.sh
+source "$SCRIPT_DIR/lib/env-secrets.sh"
+refuse_default_passwords || exit 1
+
 # Load profile
 PROFILE_FILE="$ROOT_DIR/profiles/${PROFILE}.conf"
 if [[ ! -f "$PROFILE_FILE" ]]; then

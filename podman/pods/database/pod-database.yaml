@@ -23,6 +23,7 @@ spec:
       ports:
         - containerPort: 5432
           hostPort: 5432
+          hostIP: 127.0.0.1
       volumeMounts:
         - name: postgres-data
           mountPath: /var/lib/postgresql/data
@@ -42,6 +43,7 @@ spec:
       ports:
         - containerPort: 9187
           hostPort: 9187
+          hostIP: 127.0.0.1
       readinessProbe:
         httpGet:
           path: /metrics
@@ -69,6 +71,7 @@ spec:
       ports:
         - containerPort: 5433
           hostPort: 5433
+          hostIP: 127.0.0.1
       readinessProbe:
         tcpSocket:
           port: 5433

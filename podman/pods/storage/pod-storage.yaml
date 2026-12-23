@@ -16,10 +16,13 @@ spec:
       ports:
         - containerPort: 9333
           hostPort: 9333
+          hostIP: 127.0.0.1
         - containerPort: 19333
           hostPort: 19333
+          hostIP: 127.0.0.1
         - containerPort: 9324
           hostPort: 9324
+          hostIP: 127.0.0.1
       volumeMounts:
         - name: seaweedfs-master-data
           mountPath: /data
@@ -37,10 +40,13 @@ spec:
       ports:
         - containerPort: 8080
           hostPort: 8080
+          hostIP: 127.0.0.1
         - containerPort: 18080
           hostPort: 18080
+          hostIP: 127.0.0.1
         - containerPort: 9325
           hostPort: 9325
+          hostIP: 127.0.0.1
       volumeMounts:
         - name: seaweedfs-volume-data
           mountPath: /data
@@ -58,10 +64,13 @@ spec:
       ports:
         - containerPort: 8888
           hostPort: 8888
+          hostIP: 127.0.0.1
         - containerPort: 18888
           hostPort: 18888
+          hostIP: 127.0.0.1
         - containerPort: 9326
           hostPort: 9326
+          hostIP: 127.0.0.1
       volumeMounts:
         - name: seaweedfs-filer-data
           mountPath: /data
@@ -81,6 +90,7 @@ spec:
       ports:
         - containerPort: 7333
           hostPort: 7333
+          hostIP: 127.0.0.1
       readinessProbe:
         tcpSocket:
           port: 7333

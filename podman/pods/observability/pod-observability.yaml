@@ -17,6 +17,7 @@ spec:
       ports:
         - containerPort: 16686
           hostPort: 16686
+          hostIP: 127.0.0.1
         - containerPort: 14250
       readinessProbe:
         httpGet:
@@ -35,6 +36,7 @@ spec:
       ports:
         - containerPort: 9090
           hostPort: 9090
+          hostIP: 127.0.0.1
       volumeMounts:
         - name: prometheus-config
           mountPath: /etc/prometheus/prometheus.yml
@@ -63,6 +65,7 @@ spec:
       ports:
         - containerPort: 3000
           hostPort: 3300
+          hostIP: 127.0.0.1
       volumeMounts:
         - name: grafana-datasources
           mountPath: /etc/grafana/provisioning/datasources
@@ -86,6 +89,7 @@ spec:
       ports:
         - containerPort: 3100
           hostPort: 3100
+          hostIP: 127.0.0.1
       volumeMounts:
         - name: loki-config
           mountPath: /etc/loki/local-config.yaml
@@ -125,8 +129,10 @@ spec:
       ports:
         - containerPort: 4317
           hostPort: 4317
+          hostIP: 127.0.0.1
         - containerPort: 4318
           hostPort: 4318
+          hostIP: 127.0.0.1
       volumeMounts:
         - name: otelcol-config
           mountPath: /etc/otelcol/config.yaml
